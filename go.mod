@@ -1,6 +1,6 @@
 module github.com/jxsl13/ipdb
 
-go 1.24.1
+go 1.24.12
 
 require (
 	github.com/gaissmai/extnetip v1.1.0

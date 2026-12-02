@@ -2,10 +2,8 @@ package ipdb
 
 import (
 	"bytes"
-	"os"
+	"path/filepath"
 	"testing"
-
-	"github.com/jxsl13/ipdb/internal/testutils"
 )
 
 func TestContains(t *testing.T) {
@@ -13,14 +11,7 @@ func TestContains(t *testing.T) {
 
 	ctx := t.Context()
 
-	dbPath := testutils.FilePath("insert.db")
-	defer func() {
-		err := os.RemoveAll(dbPath)
-		if err != nil {
-			t.Error(err)
-			return
-		}
-	}()
+	dbPath := filepath.Join(t.TempDir(), "insert.db")
 
 	db, err := Open(ctx, dbPath)
 	if err != nil {
